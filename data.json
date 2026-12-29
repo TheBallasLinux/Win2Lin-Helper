@@ -1,0 +1,1707 @@
+{
+  "meta": {
+    "title": "Win2Lin Helper",
+    "version": "1.0.0",
+    "description": "Карманный гид для перехода с Windows на Linux: аналоги программ, терминал, файловая система и первые шаги настройки."
+  },
+  "categories": [
+    {"id": "graphics", "name": "Графика", "color": "#b394ff"},
+    {"id": "archives", "name": "Архивы", "color": "#f6b45f"},
+    {"id": "text", "name": "Текст и код", "color": "#58c8ff"},
+    {"id": "office", "name": "Офис", "color": "#f59b7c"},
+    {"id": "files", "name": "Файлы", "color": "#5fdcb4"},
+    {"id": "system", "name": "Система", "color": "#7ca8ff"},
+    {"id": "internet", "name": "Интернет", "color": "#63d2e8"},
+    {"id": "communication", "name": "Общение", "color": "#ff8fb8"},
+    {"id": "media", "name": "Медиа", "color": "#e38cff"},
+    {"id": "dev", "name": "Разработка", "color": "#9be36b"}
+  ],
+  "apps": [
+    {
+      "id": "adobe-photoshop",
+      "windows_name": "Adobe Photoshop",
+      "short_name": "Photoshop",
+      "aliases": ["photoshop", "фотошоп", "adobe", "ретушь", "фоторедактор", "обработка фото", "ps"],
+      "category": "graphics",
+      "monogram": "Ps",
+      "summary": "Растровый редактор для ретуши, фотомонтажа и цифровой живописи.",
+      "alternatives": [
+        {
+          "name": "GIMP",
+          "monogram": "Gi",
+          "tagline": "Полноценная замена для ретуши и монтажа",
+          "description": "Бесплатный растровый редактор со слоями, масками, кистями и поддержкой плагинов. Открывает PSD, но некоторые эффекты и шрифты Photoshop могут отображаться иначе.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.gimp.GIMP"
+        },
+        {
+          "name": "Krita",
+          "monogram": "Kr",
+          "tagline": "Для рисования и цифровой живописи",
+          "description": "Профессиональный инструмент для художников: кисти, стабилизация штриха, покадровая анимация. Для ретуши фотографий тоже подойдёт, хотя интерфейс заточен под рисование.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.krita"
+        }
+      ]
+    },
+    {
+      "id": "adobe-illustrator",
+      "windows_name": "Adobe Illustrator",
+      "short_name": "Illustrator",
+      "aliases": ["illustrator", "иллюстратор", "вектор", "векторная графика", "логотип", "adobe illustrator", "ai"],
+      "category": "graphics",
+      "monogram": "Ai",
+      "summary": "Векторный редактор для логотипов, иллюстраций и полиграфии.",
+      "alternatives": [
+        {
+          "name": "Inkscape",
+          "monogram": "In",
+          "tagline": "Векторная графика без подписки",
+          "description": "Редактор SVG с кривыми Безье, слоями и богатыми инструментами для логотипов, схем и печати. Понимает PDF, AI и EPS, хотя сложные файлы Illustrator может импортировать с небольшими отличиями.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.inkscape.Inkscape"
+        },
+        {
+          "name": "LibreOffice Draw",
+          "monogram": "LD",
+          "tagline": "Простые схемы, фигуры и PDF",
+          "description": "Базовые векторные фигуры, блок-схемы и экспорт в PDF. Не заменит Illustrator в сложной иллюстрации, но отлично подойдёт для схем, диаграмм и простых макетов.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.libreoffice.LibreOffice"
+        }
+      ]
+    },
+    {
+      "id": "adobe-lightroom",
+      "windows_name": "Adobe Lightroom",
+      "short_name": "Lightroom",
+      "aliases": ["lightroom", "лайтрум", "raw", "цветокоррекция", "каталог фото", "фото", "adobe lightroom", "lr"],
+      "category": "graphics",
+      "monogram": "Lr",
+      "summary": "Каталогизация и профессиональная цветокоррекция фотографий.",
+      "alternatives": [
+        {
+          "name": "Darktable",
+          "monogram": "Dt",
+          "tagline": "Каталог и проявка RAW без облака",
+          "description": "Мощный редактор RAW с неразрушающей обработкой, каталогами, масками и цветокоррекцией. Кривая обучения круче, чем у Lightroom, зато все фотографии остаются у вас.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.darktable.Darktable"
+        },
+        {
+          "name": "digiKam",
+          "monogram": "Dk",
+          "tagline": "Управление большим фотоархивом",
+          "description": "Каталогизация тысяч снимков, теги, рейтинги, распознавание лиц и поиск по метаданным. Дополняет Darktable, если нужно навести порядок в фотоархиве.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.digikam"
+        }
+      ]
+    },
+    {
+      "id": "paint-net",
+      "windows_name": "Paint.NET",
+      "short_name": "Paint.NET",
+      "aliases": ["paint.net", "paint net", "пэйнт", "пейнт", "редактор изображений", "pdN"],
+      "category": "graphics",
+      "monogram": "Pdn",
+      "summary": "Простой, но мощный редактор для быстрой обработки изображений.",
+      "alternatives": [
+        {
+          "name": "Pinta",
+          "monogram": "Pi",
+          "tagline": "Лёгкий редактор в духе Paint.NET",
+          "description": "Простой интерфейс, слои, выделение, кривые и эффекты. Отличный выбор, если нужен редактор попроще GIMP и без долгого освоения.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub com.github.PintaProject.Pinta"
+        },
+        {
+          "name": "GIMP",
+          "monogram": "Gi",
+          "tagline": "Если нужен редактор посерьёзнее",
+          "description": "Больше инструментов и настроек, чем у Paint.NET: маски слоёв, цветокоррекция, работа с RAW через плагины. Интерфейс потребует немного времени на привыкание.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.gimp.GIMP"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-paint",
+      "windows_name": "Microsoft Paint",
+      "short_name": "Paint",
+      "aliases": ["paint", "паинт", "пеинт", "рисование", "mspaint", "простой редактор"],
+      "category": "graphics",
+      "monogram": "Pt",
+      "summary": "Стандартный Paint для рисунков, схем и простых правок.",
+      "alternatives": [
+        {
+          "name": "Drawing",
+          "monogram": "Dr",
+          "tagline": "Максимально близкий к Paint",
+          "description": "Простой редактор для набросков, обрезки и пометок на скриншотах. Есть слои, базовые фигуры и инструменты выделения — всё, что нужно от Paint, только удобнее.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub com.github.maoschanz.drawing"
+        },
+        {
+          "name": "Pinta",
+          "monogram": "Pi",
+          "tagline": "Чуть больше возможностей",
+          "description": "Если в Paint уже тесно: слои, эффекты, кривые и аккуратные инструменты рисования. Остаётся таким же лёгким и быстрым.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub com.github.PintaProject.Pinta"
+        }
+      ]
+    },
+    {
+      "id": "irfanview",
+      "windows_name": "IrfanView",
+      "short_name": "IrfanView",
+      "aliases": ["irfanview", "irfan", "ирфан", "просмотр фото", "просмотрщик", "конвертер изображений"],
+      "category": "graphics",
+      "monogram": "Iv",
+      "summary": "Быстрый просмотрщик, конвертер и редактор изображений.",
+      "alternatives": [
+        {
+          "name": "Gwenview",
+          "monogram": "Gv",
+          "tagline": "Лёгкий просмотрщик из KDE",
+          "description": "Быстро открывает большие галереи, умеет поворот, простое редактирование и слайд-шоу. Поддерживает распространённые форматы изображений и RAW.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.gwenview"
+        },
+        {
+          "name": "Eye of GNOME",
+          "monogram": "EG",
+          "tagline": "Простой просмотрщик для GNOME",
+          "description": "Минималистичный просмотр изображений с удобной навигацией, масштабированием и поворотом. Хорошо подходит на роль «открыть и посмотреть».",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.gnome.eog"
+        }
+      ]
+    },
+    {
+      "id": "adobe-acrobat-reader",
+      "windows_name": "Adobe Acrobat Reader",
+      "short_name": "Acrobat Reader",
+      "aliases": ["acrobat", "акробат", "pdf", "пдф", "просмотр pdf", "читалка pdf", "adobe acrobat"],
+      "category": "graphics",
+      "monogram": "Ar",
+      "summary": "Просмотр, комментирование и подписание PDF-документов.",
+      "alternatives": [
+        {
+          "name": "Okular",
+          "monogram": "Ok",
+          "tagline": "Универсальный просмотрщик документов",
+          "description": "Открывает PDF, EPUB, DjVu и комиксы. Поддерживает аннотации, закладки, выделение текста и электронные подписи — ближайший аналог Acrobat Reader по возможностям.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.okular"
+        },
+        {
+          "name": "LibreOffice Draw",
+          "monogram": "LD",
+          "tagline": "Редактирование PDF",
+          "description": "Позволяет открыть PDF как рисунок и исправить текст или объекты. Для сложной вёрстки он не идеален, но простые правки в документе делать удобно.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.libreoffice.LibreOffice"
+        }
+      ]
+    },
+    {
+      "id": "winrar",
+      "windows_name": "WinRAR",
+      "short_name": "WinRAR",
+      "aliases": ["winrar", "винрар", "rar", "рар", "архив", "архиватор", "zip", "распаковать", "разархивировать"],
+      "category": "archives",
+      "monogram": "Rar",
+      "summary": "Архиватор, который многие привыкли видеть в контекстном меню Windows.",
+      "alternatives": [
+        {
+          "name": "PeaZip",
+          "monogram": "PZ",
+          "tagline": "Универсальный архиватор с графическим интерфейсом",
+          "description": "Работает с ZIP, 7z, TAR, GZ и другими форматами, умеет разбивать архивы и проверять целостность. Привычный графический интерфейс и версия из Flathub.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.github.peazip.PeaZip"
+        },
+        {
+          "name": "File Roller",
+          "monogram": "FR",
+          "tagline": "Архиватор по умолчанию в GNOME",
+          "description": "Лёгкий менеджер архивов: ZIP или TAR открываются как папка. Для RAR понадобится пакет unrar или 7-Zip, зато ничего лишнего в интерфейсе нет.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.gnome.FileRoller"
+        },
+        {
+          "name": "Ark",
+          "monogram": "Ak",
+          "tagline": "Архиватор из KDE",
+          "description": "Умеет открывать, создавать и проверять архивы популярных форматов, интегрируется в Dolphin и поддерживает плагины. Аккуратный выбор для окружения KDE.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.ark"
+        }
+      ]
+    },
+    {
+      "id": "notepad-plus-plus",
+      "windows_name": "Notepad++",
+      "short_name": "Notepad++",
+      "aliases": ["notepad++", "notepad", "нотпад", "блокнот", "текстовый редактор", "редактор кода", "код"],
+      "category": "text",
+      "monogram": "N++",
+      "summary": "Лёгкий редактор текста и кода с подсветкой синтаксиса.",
+      "alternatives": [
+        {
+          "name": "Kate",
+          "monogram": "Ka",
+          "tagline": "Мощный редактор с вкладками и подсветкой",
+          "description": "Умеет всё, что нужно от Notepad++: десятки языков, поиск по файлам, терминал внутри окна, плагины и восстановление сессий. Интерфейс чуть богаче, чем нужно новичку.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.kate"
+        },
+        {
+          "name": "Geany",
+          "monogram": "Ge",
+          "tagline": "Лёгкий и быстрый редактор кода",
+          "description": "Минималистичный интерфейс, подсветка синтаксиса, сборка и запуск кода из окна. Хорошо работает на слабых компьютерах и запускается мгновенно.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.geany.Geany"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-word",
+      "windows_name": "Microsoft Word",
+      "short_name": "Word",
+      "aliases": ["word", "ворд", "документ", "docx", "текстовый процессор", "microsoft word"],
+      "category": "office",
+      "monogram": "W",
+      "summary": "Текстовый процессор для документов, договоров и отчётов.",
+      "alternatives": [
+        {
+          "name": "LibreOffice Writer",
+          "monogram": "LW",
+          "tagline": "Полный офисный пакет без подписки",
+          "description": "Редактор документов с форматированием, таблицами, стилями и отслеживанием изменений. Открывает DOCX и сохраняет в PDF; сложная вёрстка может немного съехать.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.libreoffice.LibreOffice"
+        },
+        {
+          "name": "ONLYOFFICE",
+          "monogram": "OO",
+          "tagline": "Максимальная совместимость с DOCX",
+          "description": "Интерфейс, похожий на Microsoft Office, и очень аккуратное отображение DOCX, XLSX и PPTX. Бесплатная версия подходит для дома и небольших команд.",
+          "license": "Бесплатно",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.onlyoffice.desktopeditors"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-excel",
+      "windows_name": "Microsoft Excel",
+      "short_name": "Excel",
+      "aliases": ["excel", "эксель", "таблицы", "xlsx", "электронные таблицы", "microsoft excel"],
+      "category": "office",
+      "monogram": "X",
+      "summary": "Электронные таблицы для расчётов, графиков и списков.",
+      "alternatives": [
+        {
+          "name": "LibreOffice Calc",
+          "monogram": "LC",
+          "tagline": "Таблицы, формулы и диаграммы",
+          "description": "Умеет формулы, сводные таблицы, диаграммы и условное форматирование. Для большинства домашних и офисных задач возможностей хватает с запасом.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.libreoffice.LibreOffice"
+        },
+        {
+          "name": "ONLYOFFICE",
+          "monogram": "OO",
+          "tagline": "Привычный вид и совместимость с XLSX",
+          "description": "Если таблицы часто приходят из Microsoft 365, ONLYOFFICE обычно отображает их точнее. Формулы и диаграммы поддерживаются, но сложные макросы могут не работать.",
+          "license": "Бесплатно",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.onlyoffice.desktopeditors"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-powerpoint",
+      "windows_name": "Microsoft PowerPoint",
+      "short_name": "PowerPoint",
+      "aliases": ["powerpoint", "поверпоинт", "презентация", "pptx", "слайды", "microsoft powerpoint"],
+      "category": "office",
+      "monogram": "P",
+      "summary": "Презентации со слайдами, диаграммами и анимацией.",
+      "alternatives": [
+        {
+          "name": "LibreOffice Impress",
+          "monogram": "LI",
+          "tagline": "Презентации без лишних затрат",
+          "description": "Слайды, шаблоны, переходы и диаграммы. Экспортирует в PDF и PPTX; сложные анимации из PowerPoint могут упроститься, но для учёбы и работы обычно этого достаточно.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.libreoffice.LibreOffice"
+        },
+        {
+          "name": "ONLYOFFICE",
+          "monogram": "OO",
+          "tagline": "Совместимость с PPTX",
+          "description": "Близкий к PowerPoint интерфейс и аккуратный импорт презентаций. Хороший выбор, если слайды часто приходят из офиса на Windows.",
+          "license": "Бесплатно",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.onlyoffice.desktopeditors"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-onenote",
+      "windows_name": "Microsoft OneNote",
+      "short_name": "OneNote",
+      "aliases": ["onenote", "ванноут", "заметки", "конспект", "блокнот заметок", "microsoft onenote"],
+      "category": "office",
+      "monogram": "N",
+      "summary": "Заметки с блокнотами, разделами и рукописным вводом.",
+      "alternatives": [
+        {
+          "name": "Joplin",
+          "monogram": "Jo",
+          "tagline": "Заметки с синхронизацией и Markdown",
+          "description": "Блокноты, теги, поиск, веб-клипер и синхронизация через облако или собственный сервер. Открытый аналог Evernote и OneNote для текстовых заметок.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub net.cozic.joplin_desktop"
+        },
+        {
+          "name": "Xournal++",
+          "monogram": "X+",
+          "tagline": "Рукописные заметки и PDF",
+          "description": "Если вы делали записи стилусом, Xournal++ ближе всего к этой части OneNote: перьевой ввод, слои, аннотации к PDF и экспорт.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub com.github.xournalpp.xournalpp"
+        }
+      ]
+    },
+    {
+      "id": "total-commander",
+      "windows_name": "Total Commander",
+      "short_name": "Total Commander",
+      "aliases": ["total commander", "totalcmd", "тотал командер", "двухпанельный", "файловый менеджер", "commander"],
+      "category": "files",
+      "monogram": "TC",
+      "summary": "Двухпанельный файловый менеджер с горячими клавишами и плагинами.",
+      "alternatives": [
+        {
+          "name": "Double Commander",
+          "monogram": "DC",
+          "tagline": "Почти прямой аналог Total Commander",
+          "description": "Две панели, вкладки, работа с архивами, встроенный редактор и поддержка плагинов. Горячие клавиши можно настроить привычными. В Ubuntu и Debian ставится из репозиториев.",
+          "license": "Свободное ПО",
+          "package_manager": "APT · Ubuntu / Debian",
+          "command": "sudo apt install doublecmd-gtk",
+          "note": "В других дистрибутивах ищите пакет doublecmd в репозиториях или на официальном сайте doublecmd.sourceforge.io."
+        },
+        {
+          "name": "Dolphin",
+          "monogram": "Do",
+          "tagline": "Две панели и встроенный терминал",
+          "description": "Файловый менеджер KDE с режимом разделённых панелей (Ctrl+.), вкладками, встроенным терминалом (F4) и гибкими настройками. Не клон Total Commander, но закрывает большинство его сценариев.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.dolphin"
+        }
+      ]
+    },
+    {
+      "id": "windows-explorer",
+      "windows_name": "Проводник Windows",
+      "short_name": "Проводник",
+      "aliases": ["проводник", "explorer", "файловый менеджер", "мои файлы", "этот компьютер", "windows explorer"],
+      "category": "files",
+      "monogram": "Ex",
+      "summary": "Файловый менеджер Windows: папки, диски, быстрый доступ и корзина.",
+      "alternatives": [
+        {
+          "name": "Dolphin",
+          "monogram": "Do",
+          "tagline": "Файловый менеджер KDE",
+          "description": "Гибкая настройка, две панели, вкладки, встроенный терминал и удобный путь в адресной строке. Отличный выбор, если не хватает привычной функциональности Проводника.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.dolphin"
+        },
+        {
+          "name": "Nautilus",
+          "monogram": "Na",
+          "tagline": "Файловый менеджер GNOME",
+          "description": "Простой и аккуратный менеджер файлов: вкладки, поиск, сетевые ресурсы и корзина. Обычно уже установлен в Ubuntu и Fedora с GNOME.",
+          "license": "Свободное ПО",
+          "package_manager": "APT · Ubuntu / Debian",
+          "command": "sudo apt install nautilus",
+          "note": "В Fedora: sudo dnf install nautilus · В Arch: sudo pacman -S nautilus."
+        }
+      ]
+    },
+    {
+      "id": "everything",
+      "windows_name": "Everything",
+      "short_name": "Everything",
+      "aliases": ["everything", "еврисинг", "поиск файлов", "быстрый поиск", "найти файл"],
+      "category": "files",
+      "monogram": "Ev",
+      "summary": "Мгновенный поиск файлов по имени во всей системе.",
+      "alternatives": [
+        {
+          "name": "FSearch",
+          "monogram": "FS",
+          "tagline": "Мгновенный поиск по файлам",
+          "description": "Индексирует файловую систему и ищет по имени почти так же быстро, как Everything. Поддерживает регулярные выражения, фильтры по типу и исключение папок.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.github.cboxdoerfer.FSearch"
+        },
+        {
+          "name": "plocate",
+          "monogram": "Pl",
+          "tagline": "Поиск из терминала",
+          "description": "Мгновенный поиск по индексу: plocate договор. После установки индекс обновляется автоматически, а разово — командой sudo updatedb. Работает в любом дистрибутиве.",
+          "license": "Свободное ПО",
+          "package_manager": "APT · Ubuntu / Debian",
+          "command": "sudo apt install plocate",
+          "note": "Fedora: sudo dnf install plocate · Arch: sudo pacman -S plocate. Использование: plocate имя_файла."
+        }
+      ]
+    },
+    {
+      "id": "rufus",
+      "windows_name": "Rufus",
+      "short_name": "Rufus",
+      "aliases": ["rufus", "руфус", "загрузочная флешка", "usb", "iso", "записать образ", "установка linux"],
+      "category": "system",
+      "monogram": "Ru",
+      "summary": "Создание загрузочных USB-накопителей из ISO-образов Windows и Linux.",
+      "alternatives": [
+        {
+          "name": "Fedora Media Writer",
+          "monogram": "FM",
+          "tagline": "Запись ISO на флешку в пару кликов",
+          "description": "Выбираете образ, флешку — и получаете загрузочный носитель. Умеет писать не только Fedora, но и другие ISO-образы через пункт «Пользовательский образ».",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.fedoraproject.MediaWriter"
+        },
+        {
+          "name": "USB Imager",
+          "monogram": "UI",
+          "tagline": "Минималистичный инструмент для ISO",
+          "description": "Очень лёгкая программа без лишних настроек: выбрать образ, выбрать флешку, нажать «Записать». Работает с большинством Linux- и Windows-образов, поддерживает проверку записи.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.gitlab.secu_design.usb-imager"
+        }
+      ]
+    },
+    {
+      "id": "msi-afterburner",
+      "windows_name": "MSI Afterburner",
+      "short_name": "MSI Afterburner",
+      "aliases": ["msi afterburner", "afterburner", "разгон видеокарты", "температура gpu", "fps", "оверлей", "msi"],
+      "category": "system",
+      "monogram": "AB",
+      "summary": "Разгон видеокарты, контроль температур и оверлей с FPS в играх.",
+      "alternatives": [
+        {
+          "name": "GOverlay",
+          "monogram": "GO",
+          "tagline": "Настройка MangoHud и оверлея в играх",
+          "description": "Графическая оболочка для MangoHud: показывает FPS, температуру и загрузку GPU и CPU прямо в играх. Заодно помогает настроить параметры Vulkan и vkBasalt.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.github.benjamimgois.goverlay"
+        },
+        {
+          "name": "LACT",
+          "monogram": "LA",
+          "tagline": "Управление видеокартами AMD",
+          "description": "Разгон, лимиты мощности, кривые вентиляторов и мониторинг для видеокарт AMD. Для NVIDIA используйте фирменную утилиту NVIDIA Settings из драйвера.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.github.ilya_zlobintsev.LACT"
+        }
+      ]
+    },
+    {
+      "id": "windows-task-manager",
+      "windows_name": "Диспетчер задач",
+      "short_name": "Task Manager",
+      "aliases": ["task manager", "диспетчер задач", "процессы", "зависла программа", "завершить процесс", "производительность"],
+      "category": "system",
+      "monogram": "TM",
+      "summary": "Просмотр запущенных процессов, нагрузки на железо и автозагрузки.",
+      "alternatives": [
+        {
+          "name": "Mission Center",
+          "monogram": "MC",
+          "tagline": "Современный монитор ресурсов",
+          "description": "Показывает загрузку CPU, GPU, памяти, дисков и сети, список процессов и графики в реальном времени. Интерфейс ближе всего к Диспетчеру задач Windows 11.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.missioncenter.MissionCenter"
+        },
+        {
+          "name": "Resources",
+          "monogram": "Re",
+          "tagline": "Простой монитор в стиле GNOME",
+          "description": "Аккуратный монитор процессов и ресурсов: CPU, память, GPU, диски и сеть. Лёгкий и понятный, если не нужны глубокие настройки.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub net.nokyan.Resources"
+        }
+      ]
+    },
+    {
+      "id": "snipping-tool",
+      "windows_name": "Ножницы",
+      "short_name": "Snipping Tool",
+      "aliases": ["ножницы", "snipping tool", "скриншот", "снимок экрана", "screenshot", "вырезать экран"],
+      "category": "system",
+      "monogram": "Sn",
+      "summary": "Создание скриншотов и быстрых пометок к ним.",
+      "alternatives": [
+        {
+          "name": "Flameshot",
+          "monogram": "Fl",
+          "tagline": "Скриншоты с разметкой в один клик",
+          "description": "Выделяете область, рисуете стрелки и текст, размываете важное и копируете результат в буфер. Поддерживает задержку снимка и загрузку на хостинг.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.flameshot.Flameshot"
+        },
+        {
+          "name": "ksnip",
+          "monogram": "Ks",
+          "tagline": "Гибкий редактор снимков экрана",
+          "description": "Много инструментов аннотации, вкладки с несколькими снимками и настраиваемые горячие клавиши. Работает и со снимками, сделанными другими программами.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.ksnip.ksnip"
+        }
+      ]
+    },
+    {
+      "id": "ccleaner",
+      "windows_name": "CCleaner",
+      "short_name": "CCleaner",
+      "aliases": ["ccleaner", "клинер", "очистка", "уборка", "мусор", "реестр", "очистить диск"],
+      "category": "system",
+      "monogram": "CC",
+      "summary": "Очистка временных файлов, кэша и «мусора» на диске.",
+      "alternatives": [
+        {
+          "name": "BleachBit",
+          "monogram": "BB",
+          "tagline": "Очистка системы и свободного места",
+          "description": "Удаляет кэш браузеров, временные файлы, логи и старые пакеты. Перед очисткой показывает, что именно будет удалено, — можно выбрать только безопасные пункты.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.bleachbit.BleachBit"
+        },
+        {
+          "name": "Анализатор дисков",
+          "monogram": "DA",
+          "tagline": "Наглядный анализ занятого места",
+          "description": "Показывает, какие папки занимают больше всего места, — как «Анализ использования диска» в Проводнике. Помогает быстро найти причину нехватки свободного пространства.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.gnome.baobab"
+        }
+      ]
+    },
+    {
+      "id": "google-chrome",
+      "windows_name": "Google Chrome",
+      "short_name": "Chrome",
+      "aliases": ["chrome", "хром", "гугл хром", "браузер", "google chrome", "гугл"],
+      "category": "internet",
+      "monogram": "Ch",
+      "summary": "Браузер Google для интернета, расширений и веб-приложений.",
+      "alternatives": [
+        {
+          "name": "Chromium",
+          "monogram": "Cr",
+          "tagline": "Открытая основа Chrome",
+          "description": "Тот же движок и почти тот же интерфейс, но без фирменных сервисов Google. Расширения из Chrome Web Store можно устанавливать вручную, а закладки и пароли переносятся через экспорт.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.chromium.Chromium"
+        },
+        {
+          "name": "Firefox",
+          "monogram": "Ff",
+          "tagline": "Независимый браузер с открытым кодом",
+          "description": "Другой движок и сильная защита от слежки. Удобен для повседневной работы, а импорт закладок и паролей из Chrome занимает пару минут. В большинстве дистрибутивов уже установлен.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.mozilla.firefox"
+        },
+        {
+          "name": "Brave",
+          "monogram": "Br",
+          "tagline": "Chromium со встроенным блокировщиком",
+          "description": "Совместим с расширениями Chrome и по умолчанию блокирует рекламу и трекеры. Привычный интерфейс для тех, кто не хочет менять движок браузера.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub com.brave.Browser"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-edge",
+      "windows_name": "Microsoft Edge",
+      "short_name": "Edge",
+      "aliases": ["edge", "microsoft edge", "эдж", "браузер", "microsoft edge"],
+      "category": "internet",
+      "monogram": "Ed",
+      "summary": "Браузер Microsoft на движке Chromium.",
+      "alternatives": [
+        {
+          "name": "Firefox",
+          "monogram": "Ff",
+          "tagline": "Независимый браузер с открытым кодом",
+          "description": "Собственный движок, встроенная защита от слежки и удобные инструменты для чтения. В Linux часто уже установлен — достаточно открыть меню приложений.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.mozilla.firefox"
+        },
+        {
+          "name": "Chromium",
+          "monogram": "Cr",
+          "tagline": "Знакомый движок без сервисов Microsoft",
+          "description": "Если важна совместимость с сайтами и расширениями Chrome/Edge, Chromium — самый близкий свободный вариант. Работает быстро и не навязывает свои сервисы.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.chromium.Chromium"
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "windows_name": "Discord",
+      "short_name": "Discord",
+      "aliases": ["discord", "дискорд", "голосовой чат", "сервер", "стрим", "общение"],
+      "category": "communication",
+      "monogram": "Dc",
+      "summary": "Голосовой и текстовый чат для сообществ и друзей.",
+      "alternatives": [
+        {
+          "name": "Vesktop",
+          "monogram": "Ve",
+          "tagline": "Discord с модами и без лишней нагрузки",
+          "description": "Неофициальный клиент на базе веб-версии: поддерживает плагины Vencord, экономит память и часто работает стабильнее там, где официальный клиент капризничает со звуком.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub dev.vencord.Vesktop"
+        },
+        {
+          "name": "WebCord",
+          "monogram": "WC",
+          "tagline": "Лёгкий клиент с упором на приватность",
+          "description": "Обёртка над веб-версией Discord с блокировкой трекеров и телеметрии, гибкими настройками уведомлений и поддержкой нескольких аккаунтов. Официальный клиент Discord для Linux тоже существует, но эти варианты легче.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.github.spacingbat3.webcord"
+        }
+      ]
+    },
+    {
+      "id": "skype",
+      "windows_name": "Skype",
+      "short_name": "Skype",
+      "aliases": ["skype", "скайп", "видеозвонки", "созвон", "мессенджер", "видеосвязь"],
+      "category": "communication",
+      "monogram": "Sk",
+      "summary": "Видеозвонки, чаты и демонстрация экрана.",
+      "alternatives": [
+        {
+          "name": "Signal",
+          "monogram": "Si",
+          "tagline": "Приватный мессенджер со звонками",
+          "description": "Шифрованные чаты, голосовые и видеозвонки, группы и демонстрация экрана. Данные хранятся локально, а регистрация привязана к номеру телефона.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.signal.Signal"
+        },
+        {
+          "name": "Element",
+          "monogram": "El",
+          "tagline": "Федеративный мессенджер на Matrix",
+          "description": "Открытый протокол Matrix, сквозное шифрование, видеозвонки и возможность поднять собственный сервер. Хороший выбор, если важно не зависеть от одной компании.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub im.riot.Riot"
+        }
+      ]
+    },
+    {
+      "id": "utorrent",
+      "windows_name": "µTorrent",
+      "short_name": "uTorrent",
+      "aliases": ["utorrent", "µtorrent", "юторрент", "торрент", "torrent", "скачать торрент"],
+      "category": "internet",
+      "monogram": "µT",
+      "summary": "Лёгкий BitTorrent-клиент для скачивания файлов.",
+      "alternatives": [
+        {
+          "name": "qBittorrent",
+          "monogram": "QB",
+          "tagline": "Открытый торрент-клиент без рекламы",
+          "description": "Похож на µTorrent по возможностям, но без рекламы и лишних модулей: очереди, категории, RSS, поиск по трекерам и веб-интерфейс.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.qbittorrent.qBittorrent"
+        },
+        {
+          "name": "Transmission",
+          "monogram": "Tr",
+          "tagline": "Минималистичный и тихий",
+          "description": "Простой клиент, который часто уже установлен в Linux. Подходит, если нужен базовый набор: скачать, поставить в очередь, ограничить скорость.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub com.transmissionbt.Transmission"
+        }
+      ]
+    },
+    {
+      "id": "anydesk",
+      "windows_name": "AnyDesk / TeamViewer",
+      "short_name": "AnyDesk",
+      "aliases": ["anydesk", "teamviewer", "энидеск", "тимвивер", "удалённый доступ", "удалённый рабочий стол", "подключиться к компьютеру"],
+      "category": "internet",
+      "monogram": "AD",
+      "summary": "Удалённое управление компьютером и помощь через интернет.",
+      "alternatives": [
+        {
+          "name": "RustDesk",
+          "monogram": "RD",
+          "tagline": "Открытый аналог AnyDesk",
+          "description": "Удалённый рабочий стол с собственным идентификатором, файлопередачей и чатом. Можно работать через публичные серверы или поднять свой релей для полного контроля.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub com.rustdesk.RustDesk"
+        },
+        {
+          "name": "Remmina",
+          "monogram": "Rm",
+          "tagline": "Клиент удалённого рабочего стола",
+          "description": "Поддерживает RDP, VNC, SSH и SPICE. Отличный выбор, если нужно подключаться к Windows-компьютерам или серверам, а не принимать подключения к себе.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.remmina.Remmina"
+        }
+      ]
+    },
+    {
+      "id": "adobe-premiere-pro",
+      "windows_name": "Adobe Premiere Pro",
+      "short_name": "Premiere Pro",
+      "aliases": ["premiere", "premiere pro", "премьер", "видеомонтаж", "монтаж видео", "adobe premiere", "видеоредактор"],
+      "category": "media",
+      "monogram": "Pr",
+      "summary": "Профессиональный видеомонтаж: таймлайн, эффекты и цветокоррекция.",
+      "alternatives": [
+        {
+          "name": "Kdenlive",
+          "monogram": "Kd",
+          "tagline": "Мощный видеоредактор с открытым кодом",
+          "description": "Многодорожечный таймлайн, большое количество эффектов и переходов, цветокоррекция и экспорт в популярные форматы. Хороший выбор для большинства домашних и учебных проектов.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.kde.kdenlive"
+        },
+        {
+          "name": "Shotcut",
+          "monogram": "Sc",
+          "tagline": "Гибкий редактор с широким набором кодеков",
+          "description": "Поддерживает почти любые форматы без конвертации, есть ключевые кадры, фильтры и многодорожечный монтаж. Интерфейс проще, чем у Premiere, но возможностей достаточно.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.shotcut.Shotcut"
+        }
+      ]
+    },
+    {
+      "id": "adobe-after-effects",
+      "windows_name": "Adobe After Effects",
+      "short_name": "After Effects",
+      "aliases": ["after effects", "афтер эффектс", "афтер", "видеоэффекты", "моушн", "motion design", "композитинг", "adobe after effects"],
+      "category": "media",
+      "monogram": "Ae",
+      "summary": "Композитинг, анимация и визуальные эффекты для видео.",
+      "alternatives": [
+        {
+          "name": "Blender",
+          "monogram": "Bl",
+          "tagline": "3D, композитинг и анимация",
+          "description": "Не только моделирование: встроенные Compositor и Video Sequencer позволяют собирать сцены из слоёв, накладывать эффекты, трекать движение и делать 2D/3D-анимацию.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.blender.Blender"
+        },
+        {
+          "name": "Natron",
+          "monogram": "Na",
+          "tagline": "Узловой композитинг в духе Nuke",
+          "description": "Профессиональная работа с нодовыми графами, ротоскопинг, трекинг и кеинг. Интерфейс строже, чем у After Effects, зато Natron ближе всего к нему по идеологии композитинга.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub fr.natron.Natron"
+        }
+      ]
+    },
+    {
+      "id": "adobe-audition",
+      "windows_name": "Adobe Audition",
+      "short_name": "Audition",
+      "aliases": ["audition", "аудишн", "аудиоредактор", "монтаж звука", "запись звука", "подкаст", "adobe audition"],
+      "category": "media",
+      "monogram": "Au",
+      "summary": "Запись, монтаж и чистка звука для подкастов и видео.",
+      "alternatives": [
+        {
+          "name": "Audacity",
+          "monogram": "Ad",
+          "tagline": "Простой аудиоредактор для записи и чистки",
+          "description": "Запись с микрофона, обрезка, шумоподавление, нормализация и экспорт в MP3, WAV и FLAC. Поддерживает плагины и работу с несколькими дорожками.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.audacityteam.Audacity"
+        },
+        {
+          "name": "Ardour",
+          "monogram": "Ar",
+          "tagline": "Многодорожечная студия звукозаписи",
+          "description": "Полноценная DAW для сведения, микширования и записи: неограниченное число дорожек, шины, автоматизация и поддержка аудиоинтерфейсов. Для сложных проектов ближе к Audition, чем Audacity.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.ardour.Ardour"
+        }
+      ]
+    },
+    {
+      "id": "windows-media-player",
+      "windows_name": "Windows Media Player",
+      "short_name": "Media Player",
+      "aliases": ["windows media player", "media player", "медиаплеер", "плеер", "видеоплеер", "wmplayer", "проигрыватель"],
+      "category": "media",
+      "monogram": "MP",
+      "summary": "Универсальный проигрыватель видео и музыки.",
+      "alternatives": [
+        {
+          "name": "VLC",
+          "monogram": "VL",
+          "tagline": "Воспроизводит почти всё",
+          "description": "Открывает практически любые видео- и аудиоформаты без установки кодеков, умеет субтитры, плейлисты и трансляции. Самый безопасный выбор для новичка.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.videolan.VLC"
+        },
+        {
+          "name": "mpv",
+          "monogram": "Mp",
+          "tagline": "Минималистичный плеер для качества",
+          "description": "Лёгкий и быстрый плеер с отличной поддержкой аппаратного ускорения и тонкой настройкой. Управление в основном с клавиатуры, зато видео идёт идеально плавно.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.mpv.Mpv"
+        }
+      ]
+    },
+    {
+      "id": "itunes",
+      "windows_name": "iTunes",
+      "short_name": "iTunes",
+      "aliases": ["itunes", "айтюнс", "музыка", "плеер", "музыкальная библиотека", "apple music"],
+      "category": "media",
+      "monogram": "iT",
+      "summary": "Музыкальная библиотека, плейлисты и синхронизация с iPhone.",
+      "alternatives": [
+        {
+          "name": "Rhythmbox",
+          "monogram": "Rh",
+          "tagline": "Музыкальная библиотека в стиле iTunes",
+          "description": "Плейлисты, подкасты, интернет-радио и импорт музыки с диска. Простой интерфейс, который напомнит о iTunes, но без магазина Apple.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.gnome.Rhythmbox3"
+        },
+        {
+          "name": "Strawberry",
+          "monogram": "St",
+          "tagline": "Аудиофильский музыкальный плеер",
+          "description": "Точная работа с тегами, cue-файлами и большими коллекциями, эквалайзер и поддержка FLAC, MP3 и OGG. Для синхронизации с iPhone понадобятся отдельные инструменты, но слушать музыку удобно.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.strawberrymusicplayer.strawberry"
+        }
+      ]
+    },
+    {
+      "id": "winamp",
+      "windows_name": "Winamp",
+      "short_name": "Winamp",
+      "aliases": ["winamp", "винамп", "аудиоплеер", "музыка", "плейлист", "mp3"],
+      "category": "media",
+      "monogram": "Wa",
+      "summary": "Классический аудиоплеер с плейлистами, эквалайзером и скинами.",
+      "alternatives": [
+        {
+          "name": "Audacious",
+          "monogram": "Au",
+          "tagline": "Лёгкий плеер в духе Winamp",
+          "description": "Быстро запускается, поддерживает плейлисты, эквалайзер и множество форматов. Есть классические скины и минималистичный современный интерфейс.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.atheme.audacious"
+        },
+        {
+          "name": "Strawberry",
+          "monogram": "St",
+          "tagline": "Современный плеер для коллекций",
+          "description": "Аккуратная библиотека, поддержка тегов и cue-файлов, эквалайзер и качественный вывод звука. Хорошо подходит для большой коллекции музыки.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.strawberrymusicplayer.strawberry"
+        }
+      ]
+    },
+    {
+      "id": "sharex",
+      "windows_name": "ShareX",
+      "short_name": "ShareX",
+      "aliases": ["sharex", "шарекс", "скриншоты", "запись экрана", "снимок экрана", "захват экрана", "gif"],
+      "category": "system",
+      "monogram": "SX",
+      "summary": "Скриншоты, запись экрана и быстрая отправка файлов.",
+      "alternatives": [
+        {
+          "name": "Flameshot",
+          "monogram": "Fl",
+          "tagline": "Скриншоты с мощной разметкой",
+          "description": "Быстрое выделение области, аннотации, задержка снимка и копирование в буфер. Отличная замена функции скриншотов из ShareX; результат можно сразу отправить в мессенджер.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub org.flameshot.Flameshot"
+        },
+        {
+          "name": "Kooha",
+          "monogram": "Ko",
+          "tagline": "Простая запись экрана в GIF, MP4 и WebM",
+          "description": "Пишет весь экран, окно или область со звуком системы и микрофоном. Минималистичный интерфейс без перегруза настройками.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub io.github.seadve.Kooha"
+        }
+      ]
+    },
+    {
+      "id": "visual-studio",
+      "windows_name": "Microsoft Visual Studio",
+      "short_name": "Visual Studio",
+      "aliases": ["visual studio", "вижуал студио", "visual studio", "ide", "среда разработки", "программирование", "c#", "c++"],
+      "category": "dev",
+      "monogram": "VS",
+      "summary": "Тяжёлая среда разработки для C#, C++, .NET и других языков.",
+      "alternatives": [
+        {
+          "name": "VSCodium",
+          "monogram": "VC",
+          "tagline": "Лёгкий редактор кода без телеметрии",
+          "description": "Открытая сборка VS Code: расширения, отладка, Git, терминал и поддержка десятков языков. Для большинства задач хватает с запасом, а ставится за минуту.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub com.vscodium.codium"
+        },
+        {
+          "name": "Zed",
+          "monogram": "Ze",
+          "tagline": "Быстрый современный редактор",
+          "description": "Написан на Rust, мгновенно запускается и поддерживает совместное редактирование, ИИ-помощника и популярные языки. Отличный выбор, если важна скорость.",
+          "license": "Свободное ПО",
+          "package_manager": "Flatpak",
+          "command": "flatpak install flathub dev.zed.Zed"
+        }
+      ]
+    }
+  ],
+  "terminal_categories": [
+    {"id": "all", "name": "Все"},
+    {"id": "system", "name": "Система"},
+    {"id": "packages", "name": "Программы"},
+    {"id": "network", "name": "Сеть"},
+    {"id": "files", "name": "Файлы"},
+    {"id": "archives", "name": "Архивы"},
+    {"id": "permissions", "name": "Права"}
+  ],
+  "terminal": [
+    {
+      "id": "update-system",
+      "category": "system",
+      "action": "Обновить систему",
+      "windows": "Параметры → Центр обновления Windows",
+      "linux": "sudo apt update && sudo apt upgrade",
+      "note": "Fedora: sudo dnf upgrade --refresh · Arch: sudo pacman -Syu"
+    },
+    {
+      "id": "reboot",
+      "category": "system",
+      "action": "Перезагрузить компьютер",
+      "windows": "shutdown /r /t 0",
+      "linux": "sudo reboot"
+    },
+    {
+      "id": "shutdown",
+      "category": "system",
+      "action": "Выключить компьютер",
+      "windows": "shutdown /s /t 0",
+      "linux": "sudo poweroff"
+    },
+    {
+      "id": "task-manager",
+      "category": "system",
+      "action": "Открыть диспетчер задач",
+      "windows": "Ctrl + Shift + Esc",
+      "linux": "gnome-system-monitor",
+      "note": "KDE: plasma-systemmonitor · универсально: htop (sudo apt install htop)"
+    },
+    {
+      "id": "kill-process",
+      "category": "system",
+      "action": "Завершить зависшую программу",
+      "windows": "taskkill /IM имя.exe /F",
+      "linux": "pkill -f имя_процесса",
+      "note": "Мягко завершить: kill PID · Узнать PID: pgrep имя_процесса"
+    },
+    {
+      "id": "restart-service",
+      "category": "system",
+      "action": "Перезапустить службу",
+      "windows": "net stop <служба> && net start <служба>",
+      "linux": "sudo systemctl restart <служба>",
+      "note": "Пример: sudo systemctl restart NetworkManager · Статус: systemctl status <служба>"
+    },
+    {
+      "id": "services-list",
+      "category": "system",
+      "action": "Посмотреть список служб",
+      "windows": "services.msc",
+      "linux": "systemctl list-units --type=service",
+      "note": "Только запущенные: systemctl list-units --type=service --state=running"
+    },
+    {
+      "id": "os-version",
+      "category": "system",
+      "action": "Узнать версию ОС",
+      "windows": "winver",
+      "linux": "cat /etc/os-release",
+      "note": "Коротко: hostnamectl · Версия ядра: uname -r"
+    },
+    {
+      "id": "hardware",
+      "category": "system",
+      "action": "Посмотреть характеристики ПК",
+      "windows": "msinfo32",
+      "linux": "lscpu && free -h",
+      "note": "Диски: lsblk · Видеокарта: lspci | grep -i vga"
+    },
+    {
+      "id": "install-app",
+      "category": "packages",
+      "action": "Установить программу",
+      "windows": "winget install <название>",
+      "linux": "flatpak install flathub <id>",
+      "note": "Пример: flatpak install flathub org.videolan.VLC · Debian/Ubuntu: sudo apt install <пакет>"
+    },
+    {
+      "id": "find-app",
+      "category": "packages",
+      "action": "Найти программу в магазине",
+      "windows": "winget search <название>",
+      "linux": "flatpak search <название>"
+    },
+    {
+      "id": "remove-app",
+      "category": "packages",
+      "action": "Удалить программу",
+      "windows": "winget uninstall <название>",
+      "linux": "flatpak uninstall <id>",
+      "note": "Debian/Ubuntu: sudo apt remove <пакет> · Удалить ненужные Flatpak: flatpak uninstall --unused"
+    },
+    {
+      "id": "update-apps",
+      "category": "packages",
+      "action": "Обновить все программы",
+      "windows": "winget upgrade --all",
+      "linux": "flatpak update",
+      "note": "Debian/Ubuntu: sudo apt upgrade · Arch: sudo pacman -Syu"
+    },
+    {
+      "id": "ip-address",
+      "category": "network",
+      "action": "Узнать IP-адрес",
+      "windows": "ipconfig",
+      "linux": "ip -brief address",
+      "note": "Коротко: hostname -I · Внешний IP: curl ifconfig.me"
+    },
+    {
+      "id": "ping",
+      "category": "network",
+      "action": "Проверить связь с сайтом",
+      "windows": "ping google.com",
+      "linux": "ping -c 4 google.com",
+      "note": "Без -c 4 ping работает бесконечно, пока не нажать Ctrl+C."
+    },
+    {
+      "id": "download-file",
+      "category": "network",
+      "action": "Скачать файл по ссылке",
+      "windows": "curl -O https://example.com/file.zip",
+      "linux": "curl -O https://example.com/file.zip",
+      "note": "Команда одинаковая. Другое имя: curl -o имя.zip URL · Докачка: curl -C - -O URL"
+    },
+    {
+      "id": "open-url",
+      "category": "network",
+      "action": "Открыть сайт из терминала",
+      "windows": "start https://example.com",
+      "linux": "xdg-open https://example.com"
+    },
+    {
+      "id": "open-folder",
+      "category": "network",
+      "action": "Открыть папку в проводнике",
+      "windows": "explorer .",
+      "linux": "xdg-open .",
+      "note": "Точка означает текущую папку."
+    },
+    {
+      "id": "open-ports",
+      "category": "network",
+      "action": "Посмотреть открытые порты",
+      "windows": "netstat -ano",
+      "linux": "ss -tulpn",
+      "note": "С именами процессов: sudo ss -tulpn"
+    },
+    {
+      "id": "ssh",
+      "category": "network",
+      "action": "Подключиться к серверу по SSH",
+      "windows": "ssh user@server",
+      "linux": "ssh user@server",
+      "note": "Команда одинаковая. Закрыть соединение: exit"
+    },
+    {
+      "id": "restart-network",
+      "category": "network",
+      "action": "Перезапустить сеть",
+      "windows": "ipconfig /release && ipconfig /renew",
+      "linux": "sudo systemctl restart NetworkManager",
+      "note": "Без NetworkManager: sudo systemctl restart systemd-networkd"
+    },
+    {
+      "id": "list-files",
+      "category": "files",
+      "action": "Показать файлы в папке",
+      "windows": "dir",
+      "linux": "ls -lah",
+      "note": "-l подробно · -a со скрытыми · -h размеры в КБ и МБ"
+    },
+    {
+      "id": "current-dir",
+      "category": "files",
+      "action": "Узнать текущую папку",
+      "windows": "cd (без аргументов) или echo %cd%",
+      "linux": "pwd",
+      "note": "В PowerShell: Get-Location"
+    },
+    {
+      "id": "change-dir",
+      "category": "files",
+      "action": "Перейти в другую папку",
+      "windows": "cd C:\\Users\\Имя\\Documents",
+      "linux": "cd ~/Документы",
+      "note": "~ означает домашнюю папку /home/ваше_имя · На уровень выше: cd .."
+    },
+    {
+      "id": "make-dir",
+      "category": "files",
+      "action": "Создать папку",
+      "windows": "mkdir \"Новая папка\"",
+      "linux": "mkdir новая_папка",
+      "note": "Создать сразу несколько: mkdir папка1 папка2"
+    },
+    {
+      "id": "copy-file",
+      "category": "files",
+      "action": "Скопировать файл",
+      "windows": "copy file.txt D:\\Backup\\",
+      "linux": "cp file.txt ~/Документы/",
+      "note": "Скопировать папку со всем содержимым: cp -r папка ~/Документы/"
+    },
+    {
+      "id": "move-file",
+      "category": "files",
+      "action": "Переместить или переименовать",
+      "windows": "move file.txt D:\\Docs\\",
+      "linux": "mv file.txt ~/Документы/",
+      "note": "Переименовать: mv старое_имя.txt новое_имя.txt"
+    },
+    {
+      "id": "delete-file",
+      "category": "files",
+      "action": "Удалить файл",
+      "windows": "del file.txt",
+      "linux": "rm file.txt",
+      "note": "Навсегда, без корзины. Для папки: rm -r папка · Осторожно с rm -rf!"
+    },
+    {
+      "id": "find-file",
+      "category": "files",
+      "action": "Найти файл по имени",
+      "windows": "dir /s *отчёт*",
+      "linux": "find ~ -name \"*отчёт*\"",
+      "note": "Быстрый поиск по индексу (если установлен plocate): plocate отчёт"
+    },
+    {
+      "id": "hidden-files",
+      "category": "files",
+      "action": "Показать скрытые файлы",
+      "windows": "Проводник → Вид → Скрытые элементы",
+      "linux": "ls -la",
+      "note": "В файловом менеджере: Ctrl+H · Скрытые файлы в Linux начинаются с точки"
+    },
+    {
+      "id": "clear-screen",
+      "category": "files",
+      "action": "Очистить экран терминала",
+      "windows": "cls",
+      "linux": "clear",
+      "note": "Или нажать Ctrl+L"
+    },
+    {
+      "id": "command-history",
+      "category": "files",
+      "action": "История команд",
+      "windows": "F7 (в cmd) / Get-History",
+      "linux": "history",
+      "note": "Стрелки ↑ и ↓ листают последние команды. Повторить команду из истории: !номер"
+    },
+    {
+      "id": "zip-create",
+      "category": "archives",
+      "action": "Создать ZIP-архив",
+      "windows": "Compress-Archive папка папка.zip",
+      "linux": "zip -r архив.zip папка/",
+      "note": "Ключ -r добавляет папку со всем содержимым."
+    },
+    {
+      "id": "zip-extract",
+      "category": "archives",
+      "action": "Распаковать ZIP-архив",
+      "windows": "Expand-Archive архив.zip",
+      "linux": "unzip архив.zip",
+      "note": "В другую папку: unzip архив.zip -d папка/"
+    },
+    {
+      "id": "tar-create",
+      "category": "archives",
+      "action": "Создать tar.gz",
+      "windows": "tar -czf архив.tar.gz папка",
+      "linux": "tar -czf архив.tar.gz папка/",
+      "note": "Windows 10 и 11 тоже умеют работать с tar."
+    },
+    {
+      "id": "tar-extract",
+      "category": "archives",
+      "action": "Распаковать tar.gz",
+      "windows": "tar -xzf архив.tar.gz",
+      "linux": "tar -xzf архив.tar.gz",
+      "note": "Команда одинаковая. Список содержимого: tar -tzf архив.tar.gz"
+    },
+    {
+      "id": "rar-extract",
+      "category": "archives",
+      "action": "Распаковать RAR-архив",
+      "windows": "WinRAR → Извлечь",
+      "linux": "7z x архив.rar",
+      "note": "Нужен пакет 7zip (Ubuntu/Debian: sudo apt install 7zip) или PeaZip из Flatpak."
+    },
+    {
+      "id": "run-as-admin",
+      "category": "permissions",
+      "action": "Запустить команду от администратора",
+      "windows": "ПКМ → Запуск от имени администратора",
+      "linux": "sudo команда",
+      "note": "sudo спрашивает пароль пользователя. Символы при вводе не показываются — это нормально."
+    },
+    {
+      "id": "chown",
+      "category": "permissions",
+      "action": "Сменить владельца файла",
+      "windows": "icacls file.txt /setowner Имя",
+      "linux": "sudo chown $USER: файл",
+      "note": "Для папки рекурсивно: sudo chown -R $USER: папка"
+    },
+    {
+      "id": "chmod-exec",
+      "category": "permissions",
+      "action": "Дать право на запуск скрипту",
+      "windows": "Свойства → Безопасность → Разрешения",
+      "linux": "chmod +x script.sh",
+      "note": "Запуск после этого: ./script.sh"
+    },
+    {
+      "id": "chmod",
+      "category": "permissions",
+      "action": "Изменить права на файл",
+      "windows": "icacls file.txt /grant Имя:R",
+      "linux": "chmod 644 file.txt",
+      "note": "644 — чтение и запись для вас, чтение для остальных · 755 — плюс выполнение"
+    },
+    {
+      "id": "change-password",
+      "category": "permissions",
+      "action": "Сменить свой пароль",
+      "windows": "net user Имя *",
+      "linux": "passwd",
+      "note": "Сменить пароль другого пользователя (от root): sudo passwd имя"
+    },
+    {
+      "id": "root-shell",
+      "category": "permissions",
+      "action": "Открыть консоль суперпользователя",
+      "windows": "runas /user:Administrator cmd",
+      "linux": "sudo -i",
+      "note": "Выход из неё: exit"
+    }
+  ],
+  "filesystem": {
+    "hero": {
+      "eyebrow": "ГЛАВНОЕ ПРАВИЛО",
+      "title": "В Linux нет диска C:",
+      "text": "Всё начинается с корня /, а ваши личные файлы лежат в /home/ваше_имя. Запись ~ — это сокращение для домашней папки. Ниже — простая карта, куда переехало всё привычное."
+    },
+    "rules": [
+      {"token": "/", "title": "корень", "text": "Начало всех путей — аналог диска C:, только без буквы."},
+      {"token": "~", "title": "домашняя папка", "text": "Сокращение для /home/ваше_имя. Здесь документы, загрузки и настройки."},
+      {"token": ".", "title": "текущая папка", "text": "Одна точка означает папку, в которой вы находитесь сейчас."},
+      {"token": "..", "title": "на уровень выше", "text": "Две точки поднимают на одну папку вверх по дереву."},
+      {"token": "*", "title": "скрытые файлы", "text": "Имена, начинающиеся с точки (например, .config), не видны без Ctrl+H."}
+    ],
+    "map": [
+      {
+        "id": "root",
+        "icon": "drive",
+        "windows": "C:\\",
+        "windows_label": "Системный диск",
+        "linux": "/",
+        "linux_label": "Корень файловой системы",
+        "copy": "/",
+        "explanation": "Здесь начинаются все пути. Внутри — папки home, usr, etc, var и другие. У корня нет буквы диска."
+      },
+      {
+        "id": "home",
+        "icon": "home",
+        "windows": "C:\\Users\\Имя",
+        "windows_label": "Папка пользователя",
+        "linux": "~",
+        "linux_label": "/home/ваше_имя · домашняя папка",
+        "copy": "~",
+        "explanation": "Ваша территория: документы, загрузки и настройки программ. В файловом менеджере она называется «Домашняя»."
+      },
+      {
+        "id": "desktop",
+        "icon": "desktop",
+        "windows": "C:\\Users\\Имя\\Desktop",
+        "windows_label": "Рабочий стол",
+        "linux": "~/Desktop",
+        "linux_label": "Рабочий стол",
+        "copy": "~/Desktop",
+        "explanation": "В русской локализации папка может называться ~/Рабочий стол — это то же самое."
+      },
+      {
+        "id": "documents",
+        "icon": "document",
+        "windows": "C:\\Users\\Имя\\Documents",
+        "windows_label": "Документы",
+        "linux": "~/Documents",
+        "linux_label": "Документы",
+        "copy": "~/Documents",
+        "explanation": "Офисные файлы, PDF и всё, что вы создаёте сами. В русской локализации — ~/Документы."
+      },
+      {
+        "id": "downloads",
+        "icon": "download",
+        "windows": "C:\\Users\\Имя\\Downloads",
+        "windows_label": "Загрузки",
+        "linux": "~/Downloads",
+        "linux_label": "Загрузки",
+        "copy": "~/Downloads",
+        "explanation": "Браузер сохраняет скачанные файлы сюда по умолчанию. В русской локализации — ~/Загрузки."
+      },
+      {
+        "id": "programs",
+        "icon": "package",
+        "windows": "C:\\Program Files",
+        "windows_label": "Установленные программы",
+        "linux": "/usr/bin · /opt",
+        "linux_label": "Системные и сторонние программы",
+        "copy": "/usr/bin",
+        "explanation": "Обычные программы ставятся в /usr/bin, сторонние — в /opt. Flatpak-приложения живут отдельно: в /var/lib/flatpak или ~/.local/share/flatpak. Вручную сюда ничего класть не нужно — используйте пакетный менеджер или Flatpak."
+      },
+      {
+        "id": "programdata",
+        "icon": "layers",
+        "windows": "C:\\ProgramData",
+        "windows_label": "Общие данные программ",
+        "linux": "/etc",
+        "linux_label": "Системные настройки",
+        "copy": "/etc",
+        "explanation": "Здесь лежат конфигурационные файлы системы и служб. В отличие от реестра Windows, это обычные текстовые файлы, но редактировать их без необходимости не стоит."
+      },
+      {
+        "id": "appdata",
+        "icon": "sliders",
+        "windows": "C:\\Users\\Имя\\AppData",
+        "windows_label": "Настройки и кэш программ",
+        "linux": "~/.config · ~/.local/share · ~/.cache",
+        "linux_label": "Конфиги, данные и кэш",
+        "copy": "~/.config",
+        "explanation": "Папки с точкой скрыты. ~/.config хранит настройки, ~/.local/share — данные программ, ~/.cache — временный кэш, который можно очищать."
+      },
+      {
+        "id": "games",
+        "icon": "gamepad",
+        "windows": "D:\\SteamLibrary\\steamapps\\common",
+        "windows_label": "Игры Steam",
+        "linux": "~/.local/share/Steam/steamapps/common",
+        "linux_label": "Игры Steam (нативный клиент)",
+        "copy": "~/.local/share/Steam/steamapps/common",
+        "explanation": "Если Steam установлен через Flatpak, путь другой: ~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common. Lutris и Heroic по умолчанию сохраняют игры в ~/Games, а в настройках можно указать любой диск, например /mnt/games."
+      },
+      {
+        "id": "other-disks",
+        "icon": "drive",
+        "windows": "D:\\ · E:\\",
+        "windows_label": "Дополнительные диски и флешки",
+        "linux": "/mnt · /media/имя",
+        "linux_label": "Точки монтирования",
+        "copy": "/mnt",
+        "explanation": "Букв дисков нет. Съёмные накопители подключаются в /media/ваше_имя/МЕТКА, а постоянные диски — в /mnt/имя_папки. Подключение можно настроить в программе «Диски» (GNOME Disks)."
+      },
+      {
+        "id": "trash",
+        "icon": "trash",
+        "windows": "Корзина",
+        "windows_label": "Удалённые файлы",
+        "linux": "~/.local/share/Trash",
+        "linux_label": "Корзина",
+        "copy": "~/.local/share/Trash",
+        "explanation": "Корзина — тоже обычная папка. Очистить её можно правым кликом по значку корзины в файловом менеджере."
+      },
+      {
+        "id": "windows-system",
+        "icon": "cpu",
+        "windows": "C:\\Windows",
+        "windows_label": "Системные файлы",
+        "linux": "/usr · /etc · /var",
+        "linux_label": "Системные каталоги",
+        "copy": "/usr",
+        "explanation": "Аналог системных папок Windows. В Linux их не принято править вручную: программы ставятся пакетами, а настройки меняются через приложения."
+      }
+    ],
+    "storage": [
+      {
+        "id": "games",
+        "icon": "gamepad",
+        "color": "#c39bff",
+        "title": "Игры",
+        "text": "Где искать установленные игры и куда их ставить:",
+        "paths": [
+          {"label": "Steam", "value": "~/.local/share/Steam/steamapps/common"},
+          {"label": "Steam из Flatpak", "value": "~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common"},
+          {"label": "Lutris и Heroic", "value": "~/Games"},
+          {"label": "Свой диск", "value": "/mnt/games"}
+        ]
+      },
+      {
+        "id": "downloads",
+        "icon": "download",
+        "color": "#63b3ff",
+        "title": "Загрузки",
+        "text": "Браузер и многие программы по умолчанию сохраняют скачанное сюда. В файловом менеджере папка называется «Загрузки».",
+        "paths": [
+          {"label": "Путь", "value": "~/Downloads"},
+          {"label": "По-русски", "value": "~/Загрузки"}
+        ],
+        "tip": "Совет: Ctrl+J в браузере открывает список последних загрузок. Скачанные .deb или .AppImage тоже сначала попадают в эту папку."
+      },
+      {
+        "id": "configs",
+        "icon": "sliders",
+        "color": "#f5b95f",
+        "title": "Конфиги и настройки",
+        "text": "Настройки почти каждой программы лежат в ~/.config/имя_программы. Это скрытая папка: в файловом менеджере нажмите Ctrl+H, чтобы её увидеть. Системные конфиги — в /etc.",
+        "paths": [
+          {"label": "Настройки программ", "value": "~/.config"},
+          {"label": "Данные программ", "value": "~/.local/share"},
+          {"label": "Кэш (можно чистить)", "value": "~/.cache"},
+          {"label": "Системные настройки", "value": "/etc"}
+        ]
+      },
+      {
+        "id": "programs",
+        "icon": "package",
+        "color": "#5fdcb4",
+        "title": "Программы",
+        "text": "В Linux программы не складывают в одну папку Program Files. Обычные пакеты ставятся в /usr/bin, Flatpak — в /var/lib/flatpak (для всех) или ~/.local/share/flatpak (для одного пользователя), а AppImage можно хранить где угодно, например в ~/Applications.",
+        "paths": [
+          {"label": "Обычные программы", "value": "/usr/bin"},
+          {"label": "Flatpak для всех", "value": "/var/lib/flatpak"},
+          {"label": "Flatpak для пользователя", "value": "~/.local/share/flatpak"},
+          {"label": "AppImage", "value": "~/Applications"}
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "update",
+      "category": "Система",
+      "title": "Обновить систему",
+      "description": "Сразу после установки установите свежие обновления — так вы получите актуальные драйверы и исправления безопасности. Для Arch Linux подойдёт команда sudo pacman -Syu.",
+      "time": "5–10 мин",
+      "commands": [
+        {"label": "Ubuntu / Debian", "command": "sudo apt update && sudo apt upgrade -y"},
+        {"label": "Fedora", "command": "sudo dnf upgrade --refresh -y"}
+      ]
+    },
+    {
+      "id": "drivers",
+      "category": "Оборудование",
+      "title": "Проверить драйверы видеокарты",
+      "description": "AMD и Intel обычно работают сразу после установки. Для NVIDIA откройте «Драйверы» (GNOME) или «Центр приложений → Драйверы» (KDE), установите рекомендованный драйвер и перезагрузитесь. Эти команды покажут вашу видеокарту и проверят, активен ли драйвер NVIDIA.",
+      "time": "5–7 мин",
+      "commands": [
+        {"label": "Узнать видеокарту и драйвер", "command": "lspci -nnk | grep -A3 -E 'VGA|3D'"},
+        {"label": "Проверка NVIDIA", "command": "nvidia-smi"}
+      ]
+    },
+    {
+      "id": "flatpak",
+      "category": "Программы",
+      "title": "Установить Flatpak и подключить Flathub",
+      "description": "Flatpak — универсальный способ ставить свежие версии программ в любом дистрибутиве. После установки подключите магазин Flathub и перезагрузитесь. Для Arch Linux: sudo pacman -S flatpak.",
+      "time": "5 мин",
+      "commands": [
+        {"label": "Ubuntu / Debian", "command": "sudo apt install flatpak"},
+        {"label": "Fedora", "command": "sudo dnf install flatpak"},
+        {"label": "Подключить Flathub", "command": "flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo"}
+      ]
+    },
+    {
+      "id": "codecs",
+      "category": "Медиа",
+      "title": "Установить кодеки",
+      "description": "Чтобы видео и музыка открывались в любых форматах, установите VLC из Flathub — он уже содержит нужные кодеки. Для системных приложений на Ubuntu пригодится пакет ubuntu-restricted-extras (потребуется включить репозиторий multiverse).",
+      "time": "5 мин",
+      "commands": [
+        {"label": "Flatpak · универсально", "command": "flatpak install flathub org.videolan.VLC"},
+        {"label": "Ubuntu", "command": "sudo apt install ubuntu-restricted-extras"}
+      ]
+    },
+    {
+      "id": "layout",
+      "category": "Комфорт",
+      "title": "Настроить переключение раскладки Alt+Shift",
+      "description": "В GNOME привычную комбинацию можно включить двумя командами. В KDE откройте «Параметры системы → Ввод устройств → Клавиатура → Раскладки» и выберите Alt+Shift. В других окружениях ищите настройки клавиатуры в параметрах системы.",
+      "time": "2 мин",
+      "commands": [
+        {"label": "GNOME · вперёд", "command": "gsettings set org.gnome.desktop.wm.keybindings switch-input-source \"['<Alt>Shift_L']\""},
+        {"label": "GNOME · назад", "command": "gsettings set org.gnome.desktop.wm.keybindings switch-input-source-backward \"['<Shift>Alt_L']\""}
+      ]
+    },
+    {
+      "id": "apps",
+      "category": "Программы",
+      "title": "Установить базовые программы",
+      "description": "Соберите минимальный набор для повседневных задач: видеоплеер, архиватор и офисный пакет. Все три программы есть в каталоге аналогов и ставятся одной командой.",
+      "time": "10–15 мин",
+      "commands": [
+        {"label": "Flatpak", "command": "flatpak install flathub org.videolan.VLC io.github.peazip.PeaZip org.libreoffice.LibreOffice"}
+      ]
+    },
+    {
+      "id": "files",
+      "category": "Файлы",
+      "title": "Освоить домашнюю папку",
+      "description": "Ваши файлы живут не на диске C:, а в /home/ваше_имя (сокращённо ~). Откройте её в файловом менеджере и найдите папки «Загрузки» и «Документы» — дальше вы будете работать именно здесь.",
+      "time": "2 мин",
+      "commands": [
+        {"label": "Открыть домашнюю папку", "command": "xdg-open ~"}
+      ]
+    },
+    {
+      "id": "terminal",
+      "category": "Терминал",
+      "title": "Проверить систему в терминале",
+      "description": "Терминал обычно открывается по Ctrl+Alt+T. Посмотрите, какой дистрибутив и версия ядра у вас установлены, — эти данные пригодятся, если понадобится помощь. Не бойтесь терминала: основные команды есть в «Шпаргалке».",
+      "time": "1 мин",
+      "commands": [
+        {"label": "Дистрибутив", "command": "cat /etc/os-release"},
+        {"label": "Версия ядра", "command": "uname -r"}
+      ]
+    },
+    {
+      "id": "backup",
+      "category": "Безопасность",
+      "title": "Настроить резервное копирование",
+      "description": "Подключите внешний диск или облако и настройте автоматические резервные копии. Программа «Резервные копии» (Déjà Dup) умеет сохранять домашнюю папку по расписанию. Для снимков системы целиком можно отдельно поставить Timeshift.",
+      "time": "10 мин",
+      "commands": [
+        {"label": "Flatpak · Déjà Dup", "command": "flatpak install flathub org.gnome.DejaDup"}
+      ]
+    },
+    {
+      "id": "firewall",
+      "category": "Безопасность",
+      "title": "Включить брандмауэр",
+      "description": "Дома брандмауэр обычно не мешает, но в кафе и общежитиях он защищает от лишних подключений. На Ubuntu это UFW, на Fedora — firewalld. Не включайте две системы сразу.",
+      "time": "3 мин",
+      "commands": [
+        {"label": "Ubuntu / Debian", "command": "sudo ufw enable"},
+        {"label": "Fedora", "command": "sudo systemctl enable --now firewalld"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: Win2Lin-Helper-windows
+            asset_path: dist/Win2Lin-Helper.exe
+          - os: ubuntu-latest
+            artifact_name: Win2Lin-Helper-linux
+            asset_path: dist/Win2Lin-Helper-linux
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Build Windows executable
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed `
+            --name Win2Lin-Helper `
+            --add-data "data.json;." `
+            main.py
+          if (-not (Test-Path "dist/Win2Lin-Helper.exe")) {
+            throw "Не удалось собрать dist/Win2Lin-Helper.exe"
+          }
+          Get-Item "dist/Win2Lin-Helper.exe" | Select-Object Name, Length
+
+      - name: Build Linux binary
+        if: runner.os == 'Linux'
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed \
+            --name Win2Lin-Helper-linux \
+            --add-data "data.json:." \
+            main.py
+          test -f dist/Win2Lin-Helper-linux
+          chmod +x dist/Win2Lin-Helper-linux
+          ls -lh dist/Win2Lin-Helper-linux
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.asset_path }}
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -lh release
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          chmod +x release/Win2Lin-Helper-linux
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Win2Lin Helper $TAG" \
+              --generate-notes \
+              --verify-tag
+          fi
+          gh release upload "$TAG" \
+            release/Win2Lin-Helper.exe \
+            release/Win2Lin-Helper-linux \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber

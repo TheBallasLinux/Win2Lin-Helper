@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# Сборка и упаковка
+build/
+dist/
+*.spec
+*.egg-info/
+.eggs/
+wheels/
+
+# Кеши инструментов и отчёты о тестах
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.pyre/
+.pytype/
+*.log
+
+# Локальный прогресс пользователя (чек-лист «Быстрая настройка»)
+progress.json
+progress-*.json
+progress_*.json
+.win2lin-helper/
+
+# Идеи и файлы ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
